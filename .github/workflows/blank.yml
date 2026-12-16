@@ -16,32 +16,28 @@ jobs:
     timeout-minutes: 360
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 1
+      - name: Download repository
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE"
+          curl -fL --retry 3 \
+            https://codeload.github.com/zxwhite80/Konata-Oc/tar.gz/refs/heads/main \
+            -o /tmp/source.tar.gz
+          tar -xzf /tmp/source.tar.gz \
+            --strip-components=1 \
+            -C "$GITHUB_WORKSPACE"
 
       - name: Build ISO in Arch Linux
         run: |
           mkdir -p "$GITHUB_WORKSPACE/out"
-
           docker run --rm --privileged \
             -v "$GITHUB_WORKSPACE:/work" \
             archlinux:latest \
             bash -euxo pipefail -c '
               pacman -Syu --noconfirm
               pacman -S --noconfirm archiso
-
               cp -r /usr/share/archiso/configs/releng /tmp/profile
-
               mkdir -p /tmp/work /work/out
-
-              mkarchiso -v \
-                -w /tmp/work \
-                -o /work/out \
-                /tmp/profile
-
+              mkarchiso -v -w /tmp/work -o /work/out /tmp/profile
               cd /work/out
               sha256sum *.iso > SHA256SUMS
             '
