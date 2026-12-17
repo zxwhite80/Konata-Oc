@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! id konata >/dev/null 2>&1; then
+    useradd --create-home --user-group --shell /bin/bash konata
+fi
+
+usermod -aG wheel konata
+install -d -o konata -g konata -m 0750 /home/konata

@@ -1,0 +1,63 @@
+name: Build ArchNata ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - archnata-live-stage1
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout ArchNata
+        uses: actions/checkout@v4
+
+      - name: Prepare and build ISO
+        run: |
+          docker run --privileged --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            archlinux:latest \
+            bash -lc '
+              set -euo pipefail
+
+              pacman -Syu --noconfirm archiso git
+
+              git clone --depth 1 --branch v92 \
+                https://github.com/archlinux/archiso.git \
+                /tmp/archiso
+
+              cp -a /tmp/archiso/configs/releng/airootfs/. \
+                configs/archnata/airootfs/
+
+              rm -f configs/archnata/airootfs/etc/systemd/system/multi-user.target.wants/iwd.service
+              rm -f configs/archnata/airootfs/etc/systemd/system/multi-user.target.wants/systemd-networkd.service
+              rm -f configs/archnata/airootfs/etc/systemd/system/multi-user.target.wants/systemd-resolved.service
+              rm -f configs/archnata/airootfs/etc/systemd/system/sockets.target.wants/systemd-networkd.socket
+              rm -f configs/archnata/airootfs/etc/systemd/system/dbus-org.freedesktop.network1.service
+              rm -f configs/archnata/airootfs/etc/systemd/system/dbus-org.freedesktop.resolve1.service
+              rm -f configs/archnata/airootfs/etc/systemd/system/getty@tty1.service.d/autologin.conf
+
+              bash scripts/prepare-live-links.sh configs/archnata
+
+              mkdir -p out
+
+              mkarchiso -v \
+                -w /tmp/archiso-work \
+                -o /workspace/out \
+                /workspace/configs/archnata
+            '
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArchNata-ISO
+          path: out/*.iso
+          if-no-files-found: error
+          retention-days: 7

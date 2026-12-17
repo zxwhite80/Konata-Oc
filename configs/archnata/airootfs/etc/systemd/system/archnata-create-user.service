@@ -1,0 +1,9 @@
+[Unit]
+Description=Create ArchNata Live User
+Before=sddm.service
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/archnata-create-user
+RemainAfterExit=yes
