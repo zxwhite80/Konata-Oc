@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: Checkout ArchNata
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Prepare and build ISO
         run: |
