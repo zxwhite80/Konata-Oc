@@ -35,6 +35,8 @@ jobs:
 
               cp -a /tmp/archiso/configs/releng/airootfs/. \
                 configs/archnata/airootfs/
+              cp -a /tmp/archiso/configs/releng/syslinux configs/archnata/
+              cp -a /tmp/archiso/configs/releng/efiboot configs/archnata/
 
               rm -f configs/archnata/airootfs/etc/systemd/system/multi-user.target.wants/iwd.service
               rm -f configs/archnata/airootfs/etc/systemd/system/multi-user.target.wants/systemd-networkd.service
