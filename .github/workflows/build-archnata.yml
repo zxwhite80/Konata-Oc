@@ -56,6 +56,37 @@ jobs:
                 /workspace/configs/archnata
             '
 
+      - name: Generate SHA-256
+        run: |
+          set -euo pipefail
+          for iso in out/*.iso; do
+            sha256sum "$iso" > "$iso.sha256"
+          done
+                        mkarchiso -v \
+                -w /tmp/archiso-work \
+                -o /workspace/out \
+                /workspace/configs/archnata
+            '
+
+      - name: Generate SHA-256
+        run: |
+          set -euo pipefail
+          for iso in out/*.iso; do
+            sha256sum "$iso" > "$iso.sha256"
+          done
+                        mkarchiso -v \
+                -w /tmp/archiso-work \
+                -o /workspace/out \
+                /workspace/configs/archnata
+            '
+
+      - name: Generate SHA-256
+        run: |
+          set -euo pipefail
+          for iso in out/*.iso; do
+            sha256sum "$iso" > "$iso.sha256"
+          done
+          
       - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
