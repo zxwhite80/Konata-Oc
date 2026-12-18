@@ -5,3 +5,7 @@
 *.service text eol=lf
 *.x86_64 text eol=lf
 *.rules text eol=lf
+
+# Documentation and license files
+*.md text eol=lf
+LICENSE text eol=lf
