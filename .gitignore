@@ -1,0 +1,15 @@
+*.iso
+*.iso.sha256
+*.log
+*.tmp
+*.swp
+*.bak
+
+out/
+work/
+*.qcow2
+*.vdi
+*.vmdk
+
+__pycache__/
+*.pyc
