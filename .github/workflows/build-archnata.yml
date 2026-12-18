@@ -60,5 +60,23 @@ jobs:
       - name: Generate SHA-256
         run: |
           set -euo pipefail
-          for iso in out/*.iso; do
-            sha256sum "$iso" >
+          shopt -s nullglob
+          iso_files=(out/*.iso)
+          if [ ${#iso_files[@]} -eq 0 ]; then
+            echo "ISO file not found"
+            exit 1
+          fi
+          for iso in "${iso_files[@]}"; do
+            sha256sum "$iso" > "$iso.sha256"
+          done
+
+      - name: Upload ISO and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArchNata-ISO
+          path: |
+            out/*.iso
+            out/*.iso.sha256
+          if-no-files-found: error
+          retention-days: 7
+```
