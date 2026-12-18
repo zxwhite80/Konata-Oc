@@ -1,30 +1,35 @@
 ---
-name: Bug report
-about: Report a problem in KonataOC
+name: Сообщить об ошибке
+about: Сообщить о проблеме в KonataOC / ArchNata
 title: "[BUG] "
 labels: bug
 ---
 
-## Description
+## Описание проблемы
 
-What happened?
+Что произошло?
 
-## Steps to reproduce
+## Как повторить ошибку?
 
 1.
 2.
 3.
 
-## Expected behavior
+## Ожидаемое поведение
 
-What should have happened?
+Что должно было произойти?
 
-## System information
+## Информация о системе
 
-- KonataOC version:
-- Hardware:
-- Virtual machine or real PC:
+- Версия KonataOC / ArchNata:
+- Версия ядра Linux:
+- Окружение рабочего стола:
+- Процессор:
+- Видеокарта:
+- Оперативная память:
+- Виртуальная машина или реальный ПК:
 
-## Logs
+## Логи
 
-Attach relevant logs.
+Прикрепите соответствующие логи.
+Не публикуйте пароли, токены и другие личные данные.

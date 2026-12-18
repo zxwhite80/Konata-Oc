@@ -1,18 +1,22 @@
 ---
-name: Feature request
-about: Suggest an improvement
+name: Предложить улучшение
+about: Предложить новую функцию для KonataOC
 title: "[FEATURE] "
 labels: enhancement
 ---
 
-## Feature description
+## Описание идеи
 
-What would you like to see?
+Какую функцию вы предлагаете?
 
-## Why is it useful?
+## Зачем она нужна?
 
-Explain the benefits.
+Какую проблему она решит?
 
-## Additional information
+## Возможная реализация
 
-Screenshots or examples, if available.
+Как это можно реализовать?
+
+## Дополнительная информация
+
+Скриншоты, примеры или ссылки.

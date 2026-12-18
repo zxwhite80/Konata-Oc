@@ -1,18 +1,17 @@
-## Description
+## Описание изменений
 
-Describe your changes.
+Что было изменено?
 
-## Changes
+## Список изменений
 
-- 
+-
 
-## Testing
+## Проверка
 
-- [ ] Tested locally
-- [ ] No known regressions
+- [ ] Изменения протестированы.
+- [ ] Новые ошибки не обнаружены.
+- [ ] Документация обновлена, если необходимо.
 
-## Checklist
+## Дополнительно
 
-- [ ] My changes follow project guidelines.
-- [ ] I have checked my changes.
-- [ ] I have updated documentation if needed.
+Связанные Issues или важные замечания.
